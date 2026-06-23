@@ -1,0 +1,86 @@
+extends KinematicBody2D
+class_name Player
+
+enum{ MOVE, CLIMB }
+
+export(Resource) var moveData
+
+var velocity = Vector2.ZERO
+var fast_fell = false
+var state = MOVE
+
+onready var animetedSprite = $AnimatedSprite
+onready var ladderCheck = $ladderCheck
+
+func _physics_process(delta):
+	var input = Vector2.ZERO
+	input.x = Input.get_axis("ui_left", "ui_right")
+	input.y = Input.get_axis("ui_up", "ui_down")
+	
+	match state:
+		MOVE: move_state(input)
+		CLIMB: climb_state(input)
+
+func move_state(input):
+	if is_on_ladder() and Input.is_action_pressed("ui_up"):
+		state = CLIMB
+	
+	aplly_gravity()
+	if input.x == 0:
+		aplly_fricction()
+		$AnimatedSprite.animation = "Idle"
+	else:
+		aplly_accelaration(input.x)
+		$AnimatedSprite.animation = "Run"
+		
+		$AnimatedSprite.flip_h = input.x > 0
+	
+	if input.x > 0:
+		$AnimatedSprite.flip_h = true
+	elif input.x < 0:
+		$AnimatedSprite.flip_h = false
+	
+	if is_on_floor():
+		if Input.is_action_pressed("ui_up"):
+			velocity.y = moveData.JUMP_FORCE
+	else:
+		$AnimatedSprite.animation = "Jump"
+		if Input.is_action_just_released("ui_up") and velocity.y < moveData.JUMP_RELEASE_FORCE:
+			velocity.y = moveData.JUMP_RELEASE_FORCE
+			
+		if velocity.y > 0:
+			velocity.y += moveData.ADDITIONAL_FALL_GRAVITY
+	
+	var was_in_air = not is_on_floor()
+	velocity = move_and_slide(velocity, Vector2.UP)
+	var just_landed = is_on_floor() and was_in_air
+	if just_landed:
+		$AnimatedSprite.animation = "Run"
+		$AnimatedSprite.frame = 1
+
+func climb_state(input):
+	if not is_on_ladder(): state = MOVE
+	if input.length() != 0:
+		animetedSprite.animation = "Run"
+	else:
+		animetedSprite.animation = "Idle"
+	velocity = input * 50
+	velocity = move_and_slide(velocity, Vector2.UP)
+	pass
+
+func is_on_ladder():
+	if not ladderCheck.is_colliding(): return false
+	var collider = ladderCheck.get_collider()
+	if not collider is ladder: return false
+	return true
+
+func aplly_gravity( ):
+	velocity.y += moveData.GRAVITY
+	velocity.y = min(velocity.y, 308)
+	
+func aplly_fricction():
+	velocity.x = move_toward(velocity.x, 0, moveData.FRICCTION)
+	
+func aplly_accelaration(amount):
+	velocity.x = move_toward(velocity.x, moveData.MAX_SPEED * amount, moveData.ACCELERATION)
+	

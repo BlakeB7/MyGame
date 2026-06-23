@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://TileMap.tscn" type="PackedScene" id=1]
+[ext_resource path="res://player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Spikes.tscn" type="PackedScene" id=3]
+[ext_resource path="res://world.gd" type="Script" id=4]
+[ext_resource path="res://WalkingEnemy.tscn" type="PackedScene" id=5]
+[ext_resource path="res://ladder.tscn" type="PackedScene" id=6]
+
+[node name="world" type="Node2D"]
+script = ExtResource( 4 )
+
+[node name="TileMap" parent="." instance=ExtResource( 1 )]
+collision_mask = 0
+tile_data = PoolIntArray( 262144, 0, 0, 262145, 0, 0, 262146, 0, 0, 262154, 1, 65537, 262155, 1, 65539, 262163, 1, 0, 262170, 1, 0, 327680, 0, 0, 327681, 0, 0, 327682, 0, 0, 327688, 1, 1, 327689, 1, 2, 327690, 1, 393218, 327691, 1, 65540, 327692, 1, 65538, 327693, 1, 65539, 327702, 1, 65537, 327703, 1, 65539, 327705, 1, 65536, 393223, 1, 0, 393226, 1, 393217, 393227, 1, 4, 393228, 1, 458754, 393229, 1, 458754, 393230, 1, 65539, 393238, 1, 393217, 393239, 1, 458754, 393240, 1, 65538, 393241, 1, 393218, 393242, 1, 65538, 393243, 1, 65539, 458761, 1, 65537, 458762, 1, 458754, 458763, 1, 393219, 458766, 1, 393216, 458773, 1, 65537, 458774, 1, 393219, 458776, 1, 393217, 458777, 1, 4, 458778, 1, 458754, 458779, 1, 393219, 524290, 1, 65537, 524291, 1, 65538, 524292, 1, 65538, 524293, 1, 65538, 524294, 1, 65538, 524295, 1, 65538, 524296, 1, 65538, 524297, 1, 458755, 524299, 1, 458752, 524302, 1, 458753, 524303, 1, 2, 524304, 1, 65539, 524309, 1, 393217, 524310, 1, 393219, 524312, 1, 393217, 524313, 1, 393219, 524315, 1, 458752, 589824, 1, 1, 589825, 1, 2, 589826, 1, 458754, 589827, 1, 458754, 589828, 1, 458754, 589829, 1, 458754, 589830, 1, 458754, 589831, 1, 458754, 589832, 1, 458755, 589840, 1, 458753, 589841, 1, 2, 589842, 1, 2, 589843, 1, 2, 589844, 1, 2, 589845, 1, 458754, 589846, 1, 458754, 589847, 1, 2, 589848, 1, 458754, 589849, 1, 458755 )
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( 459, 79 )
+z_index = 10
+
+[node name="Spikes" parent="." instance=ExtResource( 3 )]
+position = Vector2( 119, 142 )
+
+[node name="Spikes2" parent="." instance=ExtResource( 3 )]
+position = Vector2( 153, 88 )
+
+[node name="Spikes3" parent="." instance=ExtResource( 3 )]
+position = Vector2( 27, 161 )
+
+[node name="Spikes4" parent="." instance=ExtResource( 3 )]
+position = Vector2( 222, 89 )
+
+[node name="Spikes5" parent="." instance=ExtResource( 3 )]
+position = Vector2( 277, 142 )
+
+[node name="WalkingEnemy" parent="." instance=ExtResource( 5 )]
+position = Vector2( 414, 92 )
+
+[node name="ladder" parent="." instance=ExtResource( 6 )]
+position = Vector2( 54, 128 )
+
+[node name="ladder2" parent="." instance=ExtResource( 6 )]
+position = Vector2( 54, 110 )
+
+[node name="ladder3" parent="." instance=ExtResource( 6 )]
+position = Vector2( 54, 75 )
+
+[node name="ladder4" parent="." instance=ExtResource( 6 )]
+position = Vector2( 54, 92 )
